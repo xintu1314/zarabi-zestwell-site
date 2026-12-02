@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZARABI 织境 — 高端定制地毯与臻选系列</title>
+  <meta name="description" content="近五百款原创地毯设计：中国手工枪刺定制工坊，以及来自印度、土耳其、埃及与比利时的臻选系列。为住宅、宫邸与酒店空间而织，支持寄样与项目定制。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ==================== ZESTWELL TRANSPARENT TOP NAV ==================== -->
+  <header class="nav" id="topNav">
+    <a class="logo" href="#gallery">ZARABI <span data-i18n="brandSub">织境</span></a>
+    <nav class="links" aria-label="主导航">
+      <a href="#gallery" data-i18n="navGallery">展厅</a>
+      <a href="#catalog" data-i18n="navCatalog">500款目录</a>
+      <a href="#craft" data-i18n="navCraft">工艺实验室</a>
+      <a href="#projects" data-i18n="navProjects">项目合作</a>
+      <a href="#contact" data-i18n="navContact">联系寄样</a>
+    </nav>
+    <div class="nav-r">
+      <button class="search" id="navSearchBtn" type="button" aria-label="搜索地毯">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span data-i18n="searchShort">搜索款号…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="cur" id="langToggle" type="button">ZH / EN</button>
+      <button class="icon" id="openBagBtn" type="button" aria-label="选样盒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bagcount" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== ZESTWELL 3D CIRCULAR CORRIDOR GALLERY ==================== -->
+  <section id="gallery" aria-label="ZARABI 3D 圆形地毯美术馆">
+    <canvas id="gl"></canvas>
+
+    <div class="gui" id="gui">
+      <div class="arrows">
+        <button class="rbtn" id="prevRugBtn" type="button" aria-label="上一张地毯">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </button>
+        <button class="rbtn" id="nextRugBtn" type="button" aria-label="下一张地毯">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <p class="hint" id="hint">
+        <span id="hintLine1">DRAG OR ARROWS TO WALK ROUND</span>
+        <span id="hintLine2">CLICK A RUG TO LOOK CLOSER</span>
+      </p>
+
+      <div class="toggle" id="toggle" role="tablist">
+        <button id="view3DBtn" class="on" type="button">GALLERY</button>
+        <button id="viewWallBtn" type="button">LIST</button>
+      </div>
+
+      <div class="cap">
+        <p class="kicker" data-i18n="heroKicker">YOU ARE WALKING PAST · 织境 500 款原创馆藏</p>
+        <div class="headrow">
+          <h1 class="headline" data-i18n="heroTitle">ZARABI ATELIER</h1>
+          <a href="#catalog" class="enter" data-i18n="heroCta1">ENTER THE COLLECTION →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curated 9-Rug List Overlay -->
+    <section id="list" aria-label="精选馆藏列表" aria-hidden="true">
+      <div class="lwrap">
+        <h2>ZARABI ATELIER — 精选馆藏地毯</h2>
+        <div class="zcards" id="curatedWallGrid"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Floating Hover Pill -->
+  <div class="pill" id="hoverPill">OPEN THE RUG</div>
+
+  <!-- ==================== SECTION 00 · BRAND MANIFESTO & 5 NATIONS ==================== -->
+  <section class="section manifesto-sec" id="origins">
+    <div class="wrap">
+      <div class="manifesto-grid">
+        <div>
+          <div class="sec-kicker" data-i18n="manifestoKicker">SECTION 00 · 织境品牌档案</div>
+          <h2 class="manifesto-quote" data-i18n="manifestoQuote">让光，抚过每一根绒。一张地毯，从卷轴中展开；五个织造国度，五十余个系列。</h2>
+          <p class="manifesto-body" data-i18n="manifestoBody">织境 ZARABI 是一家集设计、研发、生产与进出口贸易于一体的地毯制造商与批发商。研发中心汇集来自世界各地的设计师，涵盖中国手工枪刺定制工坊（285款，支持不规则异形与超大尺寸）以及来自印度、土耳其、埃及与比利时的臻选系列（215款），为私宅、宫邸与星级酒店提供从选款、打样到全球交付的一站式服务。</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">500</div>
+            <div class="stat-label" data-i18n="stat1">原创地毯设计款型</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">54+</div>
+            <div class="stat-label" data-i18n="stat2">臻选系列与九大设计语言</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-label" data-i18n="stat3">核心织造国度直采</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-label" data-i18n="stat4">中 / 阿 / 英三语项目对接</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nations-strip" id="nationsStrip">
+        <button class="nation-card" data-origin="cn" type="button">
+          <div class="nation-top"><span class="nation-name">中国</span><span class="nation-count">305 款</span></div>
+          <p class="nation-note">手工枪刺定制工坊主力，支持任意尺寸、圆形与有机异形定制。</p>
+        </button>
+        <button class="nation-card" data-origin="in" type="button">
+          <div class="nation-top"><span class="nation-name">印度</span><span class="nation-count">87 款</span></div>
+          <p class="nation-note">手工打结与手工编织臻选，米兰尔、罗温、卡恩等代表系列。</p>
+        </button>
+        <button class="nation-card" data-origin="tr" type="button">
+          <div class="nation-top"><span class="nation-name">土耳其</span><span class="nation-count">79 款</span></div>
+          <p class="nation-note">精密提花机织，交期稳定，佩纳、云腾、铂金、素唯等热门系列。</p>
+        </button>
+        <button class="nation-card" data-origin="eg" type="button">
+          <div class="nation-top"><span class="nation-name">埃及</span><span class="nation-count">11 款</span></div>
+          <p class="nation-note">北非几何与温润大地色调，适合成套商业与酒店项目搭配。</p>
+        </button>
+        <button class="nation-card" data-origin="be" type="button">
+          <div class="nation-top"><span class="nation-name">比利时</span><span class="nation-count">8 款</span></div>
+          <p class="nation-note">欧洲威尔顿与精密机织工艺，线条利落，绒面平整细腻。</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 01 · FULL 500-RUG ARCHIVE ==================== -->
+  <section class="section catalog-sec" id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SECTION 01 · COMPLETE 500-RUG ARCHIVE</div>
+          <h2 class="sec-title" data-i18n="catalogTitle">五百款原创地毯完整目录</h2>
+        </div>
+        <p class="sec-sub" data-i18n="catalogSub">按产品线、九种设计语言、五十四大系列、工艺、产地或颜色关键词实时检索。点击任意画框，均可进入完整详情页进行光影研究与寄样定制。</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="control-row-top">
+          <div class="line-tabs" id="lineTabs" role="tablist">
+            <button class="line-tab on" data-line="" type="button">全部系列 (500)</button>
+            <button class="line-tab" data-line="atelier" type="button">定制工坊 (285)</button>
+            <button class="line-tab" data-line="collection" type="button">臻选系列 (215)</button>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="搜索款号 (如 XD-A0200)、系列名、材质或颜色 (如 墨绿、燕麦米)…">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索">✕</button>
+          </div>
+        </div>
+
+        <div class="style-chips" id="styleChips"></div>
+
+        <div class="filter-selects">
+          <select id="seriesSelect" aria-label="按系列筛选"></select>
+          <select id="craftSelect" aria-label="按工艺筛选"></select>
+          <select id="originSelect" aria-label="按产地筛选"></select>
+          <select id="shapeSelect" aria-label="按形状筛选"></select>
+
+          <div class="filter-meta">
+            <span id="resultCount">共 500 款</span>
+            <button class="reset-btn" id="resetFiltersBtn" type="button">重置筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rug-grid" id="rugGrid"></div>
+
+      <div class="catalog-more" id="catalogMore">
+        <button class="btn-primary" id="loadMoreBtn" type="button">加载更多地毯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 02 · FIBRES & WEAVE DENSITY STUDIO ==================== -->
+  <section class="section" id="craft">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SECTION 02 · FIBRES &amp; WEAVE LABORATORY</div>
+          <h2 class="sec-title">四种纤维，一平方英寸里的秘密</h2>
+        </div>
+        <p class="sec-sub">定制工坊的主力配方，将四种纤维的优点织进同一簇绒头里；同一张图案，用不同的工艺与密度织出来，细节与脚感截然不同。</p>
+      </div>
+
+      <div class="fibres-grid">
+        <article class="fibre-card">
+          <div class="fibre-num">FIBRE 01</div>
+          <h3 class="fibre-name">羊毛</h3>
+          <div class="fibre-en">New Zealand &amp; Highland Wool</div>
+          <p class="fibre-desc">天然回弹，哑光温润，脚感厚实。赋予地毯沉稳的建筑体量与持久抗压性能。</p>
+          <div class="fibre-bar"><span style="width: 92%"></span></div>
+        </article>
+        <article class="fibre-card">
+          <div class="fibre-num">FIBRE 02</div>
+          <h3 class="fibre-name">竹纤维</h3>
+          <div class="fibre-en">Bamboo Silk</div>
+          <p class="fibre-desc">丝般光泽，触感凉滑，适合炎热气候。在侧光下呈现细腻流动的水波折射。</p>
+          <div class="fibre-bar"><span style="width: 84%"></span></div>
+        </article>
+        <article class="fibre-card">
+          <div class="fibre-num">FIBRE 03</div>
+          <h3 class="fibre-name">天丝</h3>
+          <div class="fibre-en">Lyocell / Tencel</div>
+          <p class="fibre-desc">柔亮垂坠的再生纤维素纤维，令色彩过渡如丝绸般顺滑自然。</p>
+          <div class="fibre-bar"><span style="width: 80%"></span></div>
+        </article>
+        <article class="fibre-card">
+          <div class="fibre-num">FIBRE 04</div>
+          <h3 class="fibre-name">腈纶</h3>
+          <div class="fibre-en">High-Density Acrylic</div>
+          <p class="fibre-desc">色牢度高，易打理，颜色饱满。适合高频使用的客厅与精品商业空间。</p>
+          <div class="fibre-bar"><span style="width: 88%"></span></div>
+        </article>
+      </div>
+
+      <div class="density-studio">
+        <div>
+          <div class="studio-kicker">INTERACTIVE WEAVE STUDIO · 实时织造密度实验室</div>
+          <h3 class="studio-title">拖动滑块，移动光线，观察绒头的起伏。</h3>
+          <p class="studio-desc">在右侧画布上滑动鼠标模拟侧向自然光，切换三种核心织造工艺并调节每平方英寸密度，实时对比绒头立体感与图案锐度。</p>
+
+          <div class="craft-tabs" id="craftTabs">
+            <button class="craft-tab on" data-craft="tufted" type="button">手工枪刺 (284款)</button>
+            <button class="craft-tab" data-craft="knotted" type="button">手工打结 (88款)</button>
+            <button class="craft-tab" data-craft="machine" type="button">精密机织 (118款)</button>
+          </div>
+
+          <div class="craft-note" id="craftNote">
+            用气动枪将纱线逐簇植入底布，绒面饱满，适合大胆的图形与异形轮廓。支持腈纶、羊毛、竹纤维与天丝按比例混纺。
+          </div>
+
+          <div class="density-control">
+            <label for="densityRange">
+              <span>织造密度 · WEAVE DENSITY</span>
+              <strong id="densityVal">64 簇 / inch²</strong>
+            </label>
+            <input id="densityRange" type="range" min="14" max="120" value="64">
+          </div>
+        </div>
+
+        <div class="studio-canvas-wrap">
+          <canvas id="weaveCanvas"></canvas>
+          <div class="studio-hud">
+            <span id="studioCraftLabel">手工枪刺 · HAND-TUFTED</span>
+            <span id="studioLightLabel">光线角度 45° · 移动鼠标改变光照</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 03 · PROJECTS & BESPOKE WORKFLOW ==================== -->
+  <section class="section projects-sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SECTION 03 · BESPOKE &amp; HOSPITALITY PROJECTS</div>
+          <h2 class="sec-title">为宫邸、别墅与酒店而织</h2>
+        </div>
+        <p class="sec-sub">从私宅客厅的一张异形定制毯，到大型酒店与零售渠道的批量供货与贴牌生产，全流程中、阿、英三语团队专人跟进。</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-idx">01</span>
+          <h3>尺寸与异形定制</h3>
+          <p>按房间与家具布局出图，支持圆形、有机不规则形与超大通铺尺寸，精准匹配空间动线。</p>
+        </article>
+        <article class="service-card">
+          <span class="service-idx">02</span>
+          <h3>实物寄样确认</h3>
+          <p>把心仪款式加入右上角选样盒，我们寄出材质色卡与实物小样，在现场光线中确认手感与色差。</p>
+        </article>
+        <article class="service-card">
+          <span class="service-idx">03</span>
+          <h3>项目批量与贴牌</h3>
+          <p>面向星级酒店、精装公寓、设计师工作室与全球零售渠道，提供稳定交期批量供货与 OEM/ODM 贴牌。</p>
+        </article>
+        <article class="service-card">
+          <span class="service-idx">04</span>
+          <h3>中、阿、英三语对接</h3>
+          <p>从选款、深化图纸、打样确认到进出口报关交付，全程提供中文、阿拉伯语与英语专业沟通。</p>
+        </article>
+      </div>
+
+      <div class="workflow-box">
+        <div class="workflow-title">BESPOKE TIMELINE · 定制与项目合作流程</div>
+        <div class="workflow-steps">
+          <div class="wf-step">
+            <span>STEP 01</span>
+            <h4>选款与方案深化</h4>
+            <p>从 500 款图库选定灵感或提交平面图，确认尺寸、异形轮廓与纤维配比。</p>
+          </div>
+          <div class="wf-step">
+            <span>STEP 02</span>
+            <h4>实物小样寄送</h4>
+            <p>快速制作并寄送材质与配色小样，在空间自然光与灯光下核验最终质感。</p>
+          </div>
+          <div class="wf-step">
+            <span>STEP 03</span>
+            <h4>工坊织造与剪花</h4>
+            <p>中国工坊手工枪刺或五国合作织机生产，历经修剪、平绒、锁边与多道质检。</p>
+          </div>
+          <div class="wf-step">
+            <span>STEP 04</span>
+            <h4>全球物流交付</h4>
+            <p>防潮卷装加固发运，支持海运、空运及中东/欧美/亚洲多国清关协助。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-series" id="featuredSeriesBar">
+        <span class="fs-label">热门臻选系列直达：</span>
+        <button class="series-pill" data-series="milanel" type="button">米兰尔 Milanel (13)</button>
+        <button class="series-pill" data-series="pena" type="button">佩纳 Pena (9)</button>
+        <button class="series-pill" data-series="cloudrise" type="button">云腾 Cloudrise (8)</button>
+        <button class="series-pill" data-series="rowan" type="button">罗温 Rowan (8)</button>
+        <button class="series-pill" data-series="kahn" type="button">卡恩 Kahn (8)</button>
+        <button class="series-pill" data-series="platinum" type="button">铂金 Platinum (7)</button>
+        <button class="series-pill" data-series="suvi" type="button">素唯 Suvi (7)</button>
+        <button class="series-pill" data-series="gruss" type="button">格鲁斯 Gruss (6)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 04 · CONTACT & WHATSAPP INQUIRY ==================== -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SECTION 04 · SAMPLING &amp; DIRECT INQUIRY</div>
+          <h2 class="sec-title">预约寄样与项目咨询</h2>
+        </div>
+        <p class="sec-sub">提交需求后，将自动汇总您选样盒中的款号与期望尺寸，一键跳转 WhatsApp 与织境项目顾问直接对话（数据仅保存在您的本地浏览器）。</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>ZARABI 织境 · 国际贸易与定制部</h3>
+          <p>欢迎私宅业主、室内设计师、酒店采购方与地毯批发商联系索取实物样册与最新批发价目表。</p>
+          <div class="contact-meta">
+            <div class="contact-meta-row">
+              <span>WHATSAPP / PHONE</span>
+              <strong><a href="https://wa.me/8615307335371" target="_blank" rel="noopener">+86 153 0733 5371</a></strong>
+            </div>
+            <div class="contact-meta-row">
+              <span>LANGUAGES</span>
+              <strong>中文 / English / العربية</strong>
+            </div>
+            <div class="contact-meta-row">
+              <span>SERVICE SCOPE</span>
+              <strong>单张异形定制 · 实物寄样 · 批量批发 / OEM</strong>
+            </div>
+            <div class="contact-meta-row">
+              <span>CURRENT SAMPLE BAG</span>
+              <strong id="contactBagSummary">已选 0 款地毯</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="cfName">姓名 / 称呼</label>
+              <input id="cfName" type="text" placeholder="例如：林先生 / Studio A" required>
+            </div>
+            <div class="field">
+              <label for="cfType">项目类型</label>
+              <select id="cfType">
+                <option value="私宅/别墅定制">私宅 / 别墅定制</option>
+                <option value="酒店/商业空间项目">酒店 / 商业空间项目</option>
+                <option value="批发商/零售渠道采购">批发商 / 零售渠道采购</option>
+                <option value="设计师预约寄样">设计师预约寄样</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="cfContact">微信号 / WhatsApp / 邮箱</label>
+              <input id="cfContact" type="text" placeholder="便于我们回传报价与样册" required>
+            </div>
+            <div class="field">
+              <label for="cfSize">预计尺寸或数量</label>
+              <input id="cfSize" type="text" placeholder="例如：240×340cm / 首批 20 张">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfNotes">补充说明（风格偏好、交期或配色要求）</label>
+            <textarea id="cfNotes" rows="3" placeholder="可说明空间色调、是否需要异形或寄送材质小样…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" type="submit">通过 WhatsApp 发送需求 →</button>
+            <button class="btn-secondary" id="copyBriefBtn" type="button">复制需求文案</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">ZARABI 织境</div>
+          <p class="footer-intro">织境 ZARABI 是一家集设计、研发、生产与进出口贸易于一体的地毯制造商与批发商。研发中心汇集来自世界各地的设计师，以独特的设计之光，照亮当代人居生活。</p>
+        </div>
+        <div class="footer-col">
+          <h4>EXPLORE</h4>
+          <ul>
+            <li><a href="#gallery">3D 圆形地毯美术馆</a></li>
+            <li><a href="#catalog">500 款完整目录</a></li>
+            <li><a href="#craft">四种纤维与密度实验室</a></li>
+            <li><a href="#projects">宫邸与酒店项目合作</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>CONNECT</h4>
+          <ul>
+            <li><a href="https://wa.me/8615307335371" target="_blank" rel="noopener">WhatsApp: +86 153 0733 5371</a></li>
+            <li><button id="footerOpenBag" type="button">打开选样盒</button></li>
+            <li><button id="openPrivacyBtn" type="button">隐私政策 · Privacy Policy</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ZARABI 织境 · Bespoke Luxury Rugs &amp; Curated Collections</span>
+        <span>China · India · Turkey · Egypt · Belgium</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ZESTWELL FULL-PAGE DETAIL OVERLAY (#page) ==================== -->
+  <div id="page" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="page-bar">
+      <button class="page-back" id="pageBackBtn" type="button">← BACK TO GALLERY</button>
+      <div style="font-family:var(--mono);font-size:12px;letter-spacing:0.1em;" id="pageTopSku">SKU</div>
+      <button class="icon" id="pageBagBtn" type="button" aria-label="选样盒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bagcount" id="pageBagCount">0</span>
+      </button>
+    </div>
+
+    <div class="page-inner">
+      <div class="page-split">
+        <div class="page-art-col">
+          <div class="page-oak-frame" id="pageFrame">
+            <img id="pageImg" src="" alt="">
+          </div>
+          <div class="light-bar" id="lightBar">
+            <button class="light-btn on" data-light="neutral" type="button">中性展厅光</button>
+            <button class="light-btn" data-light="morning" type="button">清晨日光</button>
+            <button class="light-btn" data-light="noon" type="button">正午强光</button>
+            <button class="light-btn" data-light="sunset" type="button">日落暖光</button>
+          </div>
+          <div class="page-palette" id="pagePalette"></div>
+        </div>
+
+        <div>
+          <h2 class="page-title" id="pageTitle">XD-A0200-C034-S001</h2>
+          <p class="page-sub" id="pageSub">现代风格 · 方形 · 定制工坊</p>
+          <p class="page-desc" id="pageDesc"></p>
+
+          <div class="opt-group">
+            <div class="opt-label">MATERIAL · 材质配方</div>
+            <div class="chips" id="matChips"></div>
+          </div>
+
+          <div class="opt-group">
+            <div class="opt-label">SIZE · 期望尺寸</div>
+            <div class="chips" id="sizeChips"></div>
+            <div class="custom-size-row">
+              <input id="customW" type="number" min="50" max="2000" placeholder="宽 cm">
+              <span>×</span>
+              <input id="customL" type="number" min="50" max="2000" placeholder="长 cm">
+              <span style="font-size:12px;color:var(--ink-60);">可留空或按房间定制</span>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <div class="opt-label">FINISH · 边缘工艺</div>
+            <div class="chips" id="edgeChips"></div>
+          </div>
+
+          <div class="page-cta-row">
+            <button class="btn-primary" id="pageAddBagBtn" type="button">ADD TO SAMPLE BAG · 加入选样盒</button>
+            <a class="btn-secondary" id="pageWaBtn" href="#" target="_blank" rel="noopener">WhatsApp 咨询 →</a>
+          </div>
+
+          <div class="acc-list">
+            <div class="acc open">
+              <button class="acc-btn" type="button"><span>材质与色差说明</span><span>−</span></button>
+              <div class="acc-body">屏幕显示与空间灯光会影响织物视觉观感，所有颜色与绒面光泽均以实物小样为准。支持寄送材质色卡进行现场比对。</div>
+            </div>
+            <div class="acc">
+              <button class="acc-btn" type="button"><span>定制周期与异形说明</span><span>+</span></button>
+              <div class="acc-body">定制工坊手工枪刺款式支持圆形、有机不规则形及超大尺寸定制；臻选系列来自印度、土耳其、埃及与比利时，提供多款常规尺寸与项目成套配货。</div>
+            </div>
+            <div class="acc">
+              <button class="acc-btn" type="button"><span>全球配送与项目对接</span><span>+</span></button>
+              <div class="acc-body">提供中文、阿拉伯语与英语三语全程对接，支持酒店/别墅批量采购、品牌贴牌及国际物流交付。直线 / WhatsApp：+86 153 0733 5371。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="coll-sec">
+      <div class="coll-inner">
+        <h3 class="coll-head">GET THE COLLECTION</h3>
+        <div class="zcards" id="relatedGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ZESTWELL BLUSH SAMPLE BAG DRAWER (#drawer) ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside id="drawer" aria-label="选样盒" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>YOUR SAMPLE BAG (<span id="drawerCount">0</span>)</h2>
+      <button id="closeDrawerBtn" type="button" aria-label="关闭选样盒">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerList"></div>
+    <div class="drawer-foot">
+      <button class="btn-primary" id="drawerWaBtn" type="button">SEND TO WHATSAPP →</button>
+      <div class="drawer-foot-row">
+        <button id="drawerCopyBtn" type="button">复制清单</button>
+        <button id="drawerClearBtn" type="button">清空</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== PRIVACY MODAL ==================== -->
+  <div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <h3>隐私政策 · Privacy Policy</h3>
+      <p>织境 ZARABI 尊重您的隐私。本网站选样盒数据仅存储于您的浏览器本地（localStorage），不会在网站服务器落库保存您的个人敏感信息。</p>
+      <p>当您点击“通过 WhatsApp 发送需求”或“SEND TO WHATSAPP”时，系统仅在浏览器前端将您勾选的地毯款号、尺寸与备注拼接为文本消息，交由您主动发送至我们的国际业务 WhatsApp（+86 153 0733 5371）。</p>
+      <button class="btn-primary" id="closePrivacyBtn" type="button" style="margin-top:8px;">我知道了</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
